@@ -1,0 +1,14 @@
+version: "1.0"
+code_generation:
+  backend: "python"
+project_context: |
+  py-flatlib is a FLAT-LAYOUT Python library: the package `flatlib/` lives at the
+  repo root (no src/ directory) and the config intentionally sets NO source_roots.
+  It exists to verify zero-config Python library discovery -- the platform must
+  discover `flatlib` as a source-module and extract its symbols without any
+  .outcomeops.yaml source_roots override (ADR-009 "Zero-config library discovery"
+  generic fallback; process-repo-summary python_backend flat-layout path).
+ingestion:
+  symbol_graph:
+    enabled: true
+    languages: ["python"]
